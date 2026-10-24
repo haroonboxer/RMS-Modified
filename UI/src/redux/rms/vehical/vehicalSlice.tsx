@@ -42,9 +42,7 @@ export const getvehical = createAsyncThunk(
 )
 
 // Get hide button
-export const createButton = createAsyncThunk(
-  'api/vehical/createButton',
-  async (params: any, thunkAPI) => {
+export const createButton = createAsyncThunk('api/vehical/createButton',async (params: any, thunkAPI) => {
     try {
       return await vehicalService.createButton(params)
     } catch (error: any) {

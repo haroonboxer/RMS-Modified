@@ -144,9 +144,9 @@ class DroneCameraCompanyController extends Controller
 
         $record = DroneCameraCompany::
             //join('users', 'users.id', '=', 'drone_camera_companies.created_by')
-            join('provinces', 'provinces.id', '=', 'drone_camera_companies.created_location')
-            ->join('departments', 'departments.id', '=', 'drone_camera_companies.created_department')
-            ->select(
+            // join('provinces', 'provinces.id', '=', 'drone_camera_companies.created_location')
+            // ->join('departments', 'departments.id', '=', 'drone_camera_companies.created_department')
+            select(
                 'drone_camera_companies.id',
                 'drone_camera_companies.company_pa',
                 'drone_camera_companies.company_dr',
@@ -158,8 +158,8 @@ class DroneCameraCompanyController extends Controller
                 'drone_camera_companies.reason_dismissed',
                 'drone_camera_companies.created_at',
                 'drone_camera_companies.created_by_name as createdBy',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment'
+                'drone_camera_companies.created_location as createdLocation',
+                'drone_camera_companies.created_department as createdDepartment'
             )
             ->find($id);
 

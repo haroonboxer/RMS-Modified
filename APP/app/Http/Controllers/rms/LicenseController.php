@@ -51,8 +51,8 @@ class LicenseController extends Controller
         $query = license::
             // join('users', 'users.id', 'licenses.created_by')
             join('companies', 'companies.id', 'licenses.company_id')
-            ->join('departments', 'departments.id', 'licenses.created_department')
-            ->join('provinces', 'provinces.id', 'licenses.created_location')
+            // ->join('departments', 'departments.id', 'licenses.created_department')
+            // ->join('provinces', 'provinces.id', 'licenses.created_location')
             ->select(
                 'licenses.id',
                 'licenses.license_type',
@@ -64,6 +64,8 @@ class LicenseController extends Controller
                 'licenses.status',
                 'licenses.created_at',
                 'licenses.created_by_name as ownerName',
+                'licenses.created_location as createdLocation',
+                'licenses.created_department as createdDepartment'
             )
             ->orderBy($sortField, $sortOrder)
             ->when($companyId, function ($query) use ($companyId) {
@@ -159,8 +161,8 @@ class LicenseController extends Controller
                 'licenses.status',
                 'licenses.created_at',
                 'licenses.created_by_name as ownerName',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                'licenses.created_location as createdLocation',
+                'licenses.created_department as createdDepartment'
             )
             ->where('licenses.id', $id)
             ->firstOrFail();

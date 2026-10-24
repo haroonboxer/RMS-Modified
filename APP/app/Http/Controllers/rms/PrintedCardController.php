@@ -132,8 +132,8 @@ class PrintedCardController extends Controller
             select(
                 'printed_cards.*',
                 'printed_cards.created_by_name as ownerName',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment'
+                'created_location as createdLocation',
+                'created_department as createdDepartment'
             )
             ->where('printed_cards.id', $id)
             ->firstOrFail();

@@ -145,9 +145,9 @@ class DroneCameraLicenseController extends Controller
     {
         $license = DroneCameraLicense::
             //join('users', 'users.id', '=', 'drone_camera_licenses.created_by')
-            join('provinces', 'provinces.id', '=', 'drone_camera_licenses.created_location')
-            ->join('departments', 'departments.id', '=', 'drone_camera_licenses.created_department')
-            ->select(
+            // join('provinces', 'provinces.id', '=', 'drone_camera_licenses.created_location')
+            // ->join('departments', 'departments.id', '=', 'drone_camera_licenses.created_department')
+            select(
                 'drone_camera_licenses.id',
                 'drone_camera_licenses.license_type',
                 'drone_camera_licenses.issue_date',
@@ -160,8 +160,8 @@ class DroneCameraLicenseController extends Controller
                 'drone_camera_licenses.status',
                 'drone_camera_licenses.created_at',
                 'drone_camera_licenses.created_by_name as ownerName',
-                //'provinces.name_dr as createdLocation',
-                //'departments.name_da as createdDepartment',
+                'drone_camera_licenses.created_location as createdLocation',
+                'drone_camera_licenses.created_department as createdDepartment',
             )
             ->where('drone_camera_licenses.id', $id)
             ->firstOrFail();

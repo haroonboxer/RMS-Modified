@@ -21,8 +21,8 @@ interface Props {
   RecordOwnerView: React.ComponentType<{
     title: string
     ownerName: string
-    created_department: string
-    created_location: string
+    departmentName: string
+    province: string
     created_at: string
   }>
   closeModal: () => void
@@ -41,7 +41,7 @@ const WeaponViewForm = ({
   closeModal,
   isLoading = false,
 }: Props) => {
-  console.log(weaponData)
+ 
   const navigate = useNavigate()
   
   return (
@@ -70,8 +70,8 @@ const WeaponViewForm = ({
         <RecordOwnerView
           title={t('global.recordOwner')}
           ownerName={weaponData.createdBy}
-        created_department={weaponData.created_department}
-          created_location={weaponData.created_location}
+        departmentName={weaponData.created_department}
+          province={weaponData.created_location}
           created_at={to_jalali(weaponData.created_at, true)}
         />
 

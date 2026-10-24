@@ -157,8 +157,8 @@ class PersonnelDroneCameraController extends Controller
 
         $record = PersonnelDroneCamera::query()
             // ->leftJoin('users', 'users.id', '=', 'personnel_drone_cameras.created_by')
-            ->leftJoin('provinces', 'provinces.id', '=', 'personnel_drone_cameras.created_location')
-            ->leftJoin('departments', 'departments.id', '=', 'personnel_drone_cameras.created_department')
+            // ->leftJoin('provinces', 'provinces.id', '=', 'personnel_drone_cameras.created_location')
+            // ->leftJoin('departments', 'departments.id', '=', 'personnel_drone_cameras.created_department')
 
             ->leftJoin('provinces as main_province', 'main_province.id', '=', 'personnel_drone_cameras.main_province')
             ->leftJoin('districts as main_district', 'main_district.id', '=', 'personnel_drone_cameras.main_district')
@@ -169,8 +169,8 @@ class PersonnelDroneCameraController extends Controller
             ->select(
                 'personnel_drone_cameras.*',
                 'personnel_drone_cameras.created_by_name as ownerName',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                'personnel_drone_cameras.created_location as createdLocation',
+                'personnel_drone_cameras.created_department as createdDepartment',
                 'main_province.name_dr as mainProvince',
                 'main_district.district_dr as mainDistrict',
                 'current_province.name_dr as currentProvince',

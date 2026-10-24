@@ -38,7 +38,8 @@ const DashboardWrapper: FC = () => {
   const {currentUser} = useAuth()
   const {t} = useTranslation()
   const navigate = useNavigate()
-  console.log(currentUser);
+
+  
   useEffect(() => 
     {
             const project = currentUser?.currentProject?.trim()

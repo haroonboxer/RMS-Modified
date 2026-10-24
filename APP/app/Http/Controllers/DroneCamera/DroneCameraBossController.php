@@ -141,7 +141,7 @@ class DroneCameraBossController extends Controller
             //  join('users', 'users.id', '=', 'drone_camera_bosses.created_by')
             // ->join('provinces', 'provinces.id', '=', 'drone_camera_bosses.created_location')
             // ->join('departments', 'departments.id', '=', 'drone_camera_bosses.created_department')
-            // ->
+            // ->, 
             leftJoin('provinces as main_province', 'main_province.id', '=', 'drone_camera_bosses.main_province')
             ->leftJoin('districts as main_district', 'main_district.id', '=', 'drone_camera_bosses.main_district')
             ->leftJoin('provinces as current_province', 'current_province.id', '=', 'drone_camera_bosses.current_province')
@@ -149,8 +149,8 @@ class DroneCameraBossController extends Controller
             ->select(
                 'drone_camera_bosses.*',
                 'drone_camera_bosses.created_by_name as createdBy',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                // 'created_location as createdLocation',
+                // 'created_department as createdDepartment',
                 'main_province.name_dr as mainProvince',
                 'main_district.district_dr as mainDistrict',
                 'current_province.name_dr as currentProvince',

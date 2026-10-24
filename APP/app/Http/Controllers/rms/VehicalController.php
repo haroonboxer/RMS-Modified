@@ -114,8 +114,8 @@ class VehicalController extends Controller
             select(
                 'vehicals.*',
                 'vehicals.created_by_name as ownerName',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                'vehicals.created_location as createdLocation',
+                'vehicals.created_department as createdDepartment',
             )
             ->where('vehicals.id', $id)
             ->firstOrFail();

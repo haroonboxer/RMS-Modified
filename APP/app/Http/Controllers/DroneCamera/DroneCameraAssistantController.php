@@ -58,6 +58,9 @@ class DroneCameraAssistantController extends Controller
             'drone_camera_assistants.status',
             'drone_camera_assistants.created_at',
             'drone_camera_assistants.craeted_by_name as ownerName',
+            'drone_camera_assistants.created_location',
+            'drone_camera_assistants.created_department'
+            
         )
             ->orderBy($sortField, $sortOrder)
             ->when($companyId, function ($query) use ($companyId) {

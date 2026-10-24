@@ -56,6 +56,7 @@ const WeaponViewPage = () => {
               ...response.payload,
               weapons: response.payload.weapons || [],
             })
+            console.log("weaponData");
           } else {
             setError(t('errors.failedToLoadData'))
           }

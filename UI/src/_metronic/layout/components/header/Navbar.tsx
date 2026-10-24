@@ -18,7 +18,7 @@ const Navbar = () => {
   Name: string
   ids: string
 }
-console.log(currentUser);
+ 
     const handleProvinceSelect =async (e: React.ChangeEvent<HTMLSelectElement>)=>
   {
       const ssoUrl = process.env.REACT_APP_SSO_LIVE_SERVER_ADDRESS;

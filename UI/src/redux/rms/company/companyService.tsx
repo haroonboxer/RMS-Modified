@@ -2,6 +2,7 @@ import axios from 'axios'
 
 const getCompany = async (params: any) => {
   const response = await axios.get(`api/company/index`, {params})
+  
   return response.data
 }
 
@@ -12,7 +13,7 @@ const store = async (formData: any) => {
 
 const viewCompany = async (id: number, formData: any) => {
   const response = await axios.post(`api/company/view/${id}`, formData)
-  console.log(response);
+  
   return response.data
 }
 

@@ -12,9 +12,10 @@ const CompanyComponentsForm = ({
   isModalOpen,
   closeModal,
 }: any) => {
+ 
   const Department = companyData?.record?.created_department;
   const ProvinceId = companyData?.record?.created_location;
-
+  
 const [userDepartment, setUserDepartment] = useState<any>(null);
 
 const [UserProvince,setuserProvince] = useState<any>(null);
@@ -29,7 +30,7 @@ const [UserProvince,setuserProvince] = useState<any>(null);
         }
       )
 
-      console.log('User department:', response.data)
+    
       setUserDepartment(response.data)
     }
      catch (error) 
@@ -45,8 +46,8 @@ const [UserProvince,setuserProvince] = useState<any>(null);
         }
       )
       setuserProvince(response.data);
-      console.log('User Province:', response.data)
-      setUserDepartment(response.data)
+     
+       
     }
      catch (error) 
      {
@@ -82,8 +83,8 @@ const [UserProvince,setuserProvince] = useState<any>(null);
           title={t('global.recordOwner')}
           icon={'fa fa-user-plus'}
           ownerName={companyData.record.createdBy}
-          departmentName={userDepartment}
-          province={UserProvince}
+          departmentName={companyData.record.created_department}
+          province={companyData.record.created_location}
           created_at={to_jalali(companyData.record.created_at, true)}
         />
         <div className='col-lg-12 row mt-6'>

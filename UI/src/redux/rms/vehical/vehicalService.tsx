@@ -13,6 +13,7 @@ const store = async (formData: any) => {
 
 const view = async (id: number) => {
   const response = await axios.post(`/api/vehical/view/${id}`)
+  console.log(response.data.data);
   return response.data
 }
 
