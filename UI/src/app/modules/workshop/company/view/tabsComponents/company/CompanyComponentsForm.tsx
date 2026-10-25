@@ -10,6 +10,7 @@ const CompanyComponentsForm = ({
   isModalOpen,
   closeModal,
 }: any) => {
+  console.log(companyData);
   return (
     <div className='card' id='kt_profile_details_view'>
       <div className='card-header cursor-pointer'>

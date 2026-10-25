@@ -18,6 +18,7 @@ const store = async (formData: any) => {
 
 const view = async (id: number) => {
   const response = await axios.post(`/api/workshopAssistant/view/${id}`) 
+  
   return response.data
 }
 

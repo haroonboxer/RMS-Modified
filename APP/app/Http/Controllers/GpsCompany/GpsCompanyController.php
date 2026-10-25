@@ -161,8 +161,8 @@ class GpsCompanyController extends Controller
                 'gps_companies.reason_dismissed',
                 'gps_companies.created_at',
                 'gps_companies.created_by_name as createdBy',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment'
+                'gps_companies.created_location as createdLocation',
+                'gps_companies.created_department as createdDepartment',
             )
             ->find($id);
 

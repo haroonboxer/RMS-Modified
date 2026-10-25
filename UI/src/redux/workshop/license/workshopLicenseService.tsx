@@ -12,12 +12,14 @@ const store = async (formData: any) => {
 
 const view = async (id: number) => {
   const response = await axios.post(`/api/workshopLicense/view/${id}`) // Use GET instead of POST
+  console.log(response);
   return response.data
 }
 
 
 const update = async (id: number, formData: any) => {
   const response = await axios.post(`api/workshopLicense/update/${id}`, formData)
+  console.log(response);
   return response.data
 }
 

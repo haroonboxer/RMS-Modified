@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Milon\Barcode\DNS2D;
 use Illuminate\Support\Facades\Auth;
+
 class CardPrintController extends Controller
 {
     public $user;
@@ -124,8 +125,8 @@ class CardPrintController extends Controller
                 'gps_company_assistants.name_dr as assistant_name_dr',
                 'gps_company_assistants.name_en as assistant_name_en',
                 'gps_company_assistants.photo as assistant_photo',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                'gps_company_licenses.created_location as createdLocation',
+                'gps_company_licenses.created_department as createdDepartment',
                 'gps_company_licenses.created_by_name as ownerName'
             )
             ->where('gps_company_licenses.id', $id)

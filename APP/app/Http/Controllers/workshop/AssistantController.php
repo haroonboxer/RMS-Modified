@@ -169,8 +169,8 @@ class AssistantController extends Controller
             ->select(
                 'workshop_assistants.*',
                 'workshop_assistants.created_by_name as ownerName',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                'workshop_assistants.created_location as createdLocation',
+                'workshop_assistants.created_department as as createdDepartment',
                 'main_province.name_dr as mainProvince',
                 'main_district.district_dr as mainDistrict',
                 'current_province.name_dr as currentProvince',

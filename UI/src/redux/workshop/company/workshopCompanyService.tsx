@@ -11,7 +11,9 @@ const store = async (formData: any) => {
 }
 
 const viewCompany = async (id: number, formData: any) => {
+  
   const response = await axios.post(`api/workshopCompany/view/${id}`, formData)
+ 
   return response.data
 }
 

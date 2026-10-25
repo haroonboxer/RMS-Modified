@@ -54,7 +54,7 @@ export const viewLicense = createAsyncThunk('api/workshopLicense/view',
   async ({ id }: { id: number }, thunkAPI) => {
     try {
       const response = await workshopLicenseService.view(id)
-      console.log(response);
+     
       return response.data
     } catch (error: any) {
       const message =

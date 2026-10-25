@@ -205,8 +205,8 @@ class LicenseController extends Controller
                 'gps_company_licenses.status',
                 'gps_company_licenses.created_at',
                 'gps_company_licenses.created_by_name as ownerName',
-                // 'provinces.name_dr as createdLocation',
-                //'departments.name_da as createdDepartment',
+                'gps_company_licenses.created_location as createdLocation',
+                'gps_company_licenses.created_department as createdDepartment',
                 'gps_company_agencies.name_dr as gpsCompanyAgencyName',
             )
             ->where('gps_company_licenses.id', $id)

@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Models\Auth\System;
 use App\Models\Auth\UserSystem;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
@@ -17,6 +19,7 @@ use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
+    public $user;
     public function __construct()
     {
         $this->middleware('permission:user-list')->only('index');
@@ -122,7 +125,6 @@ class UserController extends Controller
         $perPage = $request->input('per_page') ?? self::PER_PAGE;
         $records = $query->paginate((int) $perPage);
         return userResource::collection($records);
-
     }
 
     protected function create()
@@ -249,7 +251,6 @@ class UserController extends Controller
             return response([
                 'message' => 'ریکارد شما موفقانه ثبت گردید!',
             ], 200);
-
         } catch (\Exception $e) {
             DB::rollback();
             // something went wrong
@@ -428,12 +429,49 @@ class UserController extends Controller
             return response(['message' => 'User not authenticated'], 401);
         }
     }
-    public function logout()
-    {
-        $user = Auth::user();
-        $user->tokens()->delete();
+    // public function logout()
+    // {
+    //     $user = Auth::user();
+    //     $user->tokens()->delete();
 
-        return response()->json(['message' => 'Logged out successfully']);
+    //     return response()->json(['message' => 'Logged out successfully']);
+
+    // }
+    public function logout(Request $request)
+    {
+        try {
+            $userId = session('sso_user_id');
+
+            if ($userId) {
+                Cache::forget('sso_token_' . $userId);
+            }
+
+            if ($request->hasSession()) {
+                $request->session()->forget([
+                    'sso_token',
+                    'sso_user_id',
+                ]);
+
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Logged out successfully',
+            ]);
+        } catch (\Throwable $e) {
+            logger()->error('SSO logout failed', [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Logout failed. Check the Laravel log.',
+            ], 500);
+        }
     }
     protected function changeUserPassword(Request $request, $id = 0)
     {

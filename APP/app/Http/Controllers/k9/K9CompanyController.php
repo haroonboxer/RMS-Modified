@@ -156,8 +156,8 @@ class K9CompanyController extends Controller
                 'k9_companies.reason_dismissed',
                 'k9_companies.created_at',
                 'k9_companies.created_by_name as createdBy',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment'
+                'k9_companies.created_location as createdLocation',
+                'k9_companies.created_department as createdDepartment'
             )
             ->find($id);
 

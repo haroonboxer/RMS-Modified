@@ -149,8 +149,8 @@ class DroneCameraBossController extends Controller
             ->select(
                 'drone_camera_bosses.*',
                 'drone_camera_bosses.created_by_name as createdBy',
-                // 'created_location as createdLocation',
-                // 'created_department as createdDepartment',
+                'drone_camera_bosses.created_location',
+                'drone_camera_bosses.created_department',
                 'main_province.name_dr as mainProvince',
                 'main_district.district_dr as mainDistrict',
                 'current_province.name_dr as currentProvince',

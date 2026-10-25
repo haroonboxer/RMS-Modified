@@ -138,6 +138,7 @@ class CompanyController extends Controller
 
     protected function view($id = 0, Request $request)
     {
+
         if (!is_numeric($id)) {
             $id = decode_id($id);
         }
@@ -155,11 +156,10 @@ class CompanyController extends Controller
             'workshop_companies.status',
             'workshop_companies.reason_dismissed',
             'workshop_companies.created_at',
-            // 'users.name as createdBy',
-            // 'provinces.name_dr as createdLocation',
-            // 'departments.name_da as createdDepartment'
-        )
-            ->find($id);
+            'workshop_companies.created_by_name as createdBy',
+            'workshop_companies.created_location as createdLocation',
+            'workshop_companies.created_department as createdDepartment'
+        )->find($id);
 
         if (!$record) {
             return response()->json(['message' => 'Record not found.'], 404);

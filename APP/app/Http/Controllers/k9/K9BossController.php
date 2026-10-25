@@ -154,8 +154,8 @@ class K9BossController extends Controller
             ->select(
                 'k9_bosses.*',
                 'k9_bosses.created_by_name as ownerName',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                'workshop_companies.created_location as createdLocation',
+                'workshop_companies.created_department as createdDepartment',
                 'main_province.name_dr as mainProvince',
                 'main_district.district_dr as mainDistrict',
                 'current_province.name_dr as currentProvince',

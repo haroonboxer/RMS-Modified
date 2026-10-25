@@ -155,8 +155,8 @@ class CompanyController extends Controller
                 'companies.reason_dismissed',
                 'companies.created_at',
                 'companies.created_by_name as createdBy',
-                'companies.created_location',
-                'companies.created_department'
+                'companies.created_location as createdLocation',
+                'companies.created_department as as createdDepartment'
                 // 'provinces.name_dr as createdLocation',
                 // 'departments.name_da as createdDepartment'
             )

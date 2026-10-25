@@ -158,9 +158,9 @@ class K9CardPrintController extends Controller
                 'k9_assistants.name_dr as assistant_name_dr',
                 'k9_assistants.name_en as assistant_name_en',
                 'k9_assistants.photo as assistant_photo',
-                //'provinces.name_dr as createdLocation',
-                //'departments.name_da as createdDepartment',
-                'k9_licenses.created_byname as ownerName'
+                'k9_assistants.created_location as createdLocation',
+                'k9_assistants.created_department as createdDepartment',
+                'k9_assistants.created_byname as ownerName'
             )
             ->where('k9_licenses.id', $id)
             ->first();

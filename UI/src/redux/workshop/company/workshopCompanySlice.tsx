@@ -55,8 +55,7 @@ export const storeCompany = createAsyncThunk(
 )
 
 // View company
-export const viewCompanies = createAsyncThunk(
-  'api/workshopCompany/view',
+export const viewCompanies = createAsyncThunk('api/workshopCompany/view',
   async ({ id, formData }: any, thunkAPI) => {
     try {
       return await companyService.viewCompany(id, formData)

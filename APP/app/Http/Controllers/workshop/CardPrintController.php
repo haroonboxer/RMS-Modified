@@ -105,7 +105,7 @@ class CardPrintController extends Controller
 
     public function view($id)
     {
-       
+
         $data = DB::table('workshop_licenses')
             ->join('workshop_companies', 'workshop_licenses.company_id', '=', 'workshop_companies.id')
             ->join('workshop_bosses', 'workshop_bosses.company_id', '=', 'workshop_companies.id')
@@ -125,8 +125,8 @@ class CardPrintController extends Controller
                 'workshop_assistants.name_dr as assistant_name_dr',
                 'workshop_assistants.name_en as assistant_name_en',
                 'workshop_assistants.photo as assistant_photo',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                'workshop_companies.created_location as createdLocation',
+                'workshop_companies.created_department as createdDepartment',
                 'workshop_licenses.created_by_name as ownerName'
             )
             ->where('workshop_licenses.id', $id)

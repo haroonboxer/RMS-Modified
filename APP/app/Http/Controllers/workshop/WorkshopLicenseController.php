@@ -156,8 +156,8 @@ class WorkshopLicenseController extends Controller
                 'workshop_licenses.status',
                 'workshop_licenses.created_at',
                 'workshop_licenses.created_by_name as ownerName',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                'workshop_licenses.created_location as createdLocation',
+                'workshop_licenses.created_department as createdDepartment',
             )
             ->where('workshop_licenses.id', $id)
             ->firstOrFail();

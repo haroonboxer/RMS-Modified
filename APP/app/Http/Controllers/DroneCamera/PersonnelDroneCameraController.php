@@ -174,7 +174,8 @@ class PersonnelDroneCameraController extends Controller
                 'main_province.name_dr as mainProvince',
                 'main_district.district_dr as mainDistrict',
                 'current_province.name_dr as currentProvince',
-                'current_district.district_dr as currentDistrict'
+                'current_district.district_dr as currentDistrict',
+                
             )
             ->where('personnel_drone_cameras.id', $id)
             ->firstOrFail();

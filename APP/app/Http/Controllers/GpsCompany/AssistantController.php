@@ -173,8 +173,8 @@ class AssistantController extends Controller
             ->select(
                 'gps_company_assistants.*',
                 'created_by_name.name as ownerName',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                 'gps_company_assistants.created_location as createdLocation',
+                'gps_company_assistants.created_department as createdDepartment',
                 'main_province.name_dr as mainProvince',
                 'main_district.district_dr as mainDistrict',
                 'current_province.name_dr as currentProvince',

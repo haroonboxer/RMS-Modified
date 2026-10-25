@@ -26,6 +26,7 @@ const WorkshopCompanyView = () => {
   const [activeTab, setActiveTab] = useState('company')
 
   const renderContent = () => {
+ 
     switch (activeTab) {
       case 'company':
         return <CompanyComponents />

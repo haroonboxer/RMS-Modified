@@ -34,13 +34,13 @@ const HeaderUserMenu: FC = () => {
         </div>
       </div>
 
-      <div className='separator my-2'></div>
+      {/* <div className='separator my-2'></div>
       <div className='menu-item px-5 my-1'>
         <Link to='/crafted/account/overview' className='menu-link px-5'>
           <i className='fas fa-user-cog text-primary fs-3'></i> &nbsp;
           {t('user.setting')}
         </Link>
-      </div>
+      </div> */}
       <div className='separator my-2'></div>
 
       <div className='menu-item px-5'>

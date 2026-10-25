@@ -15,6 +15,7 @@ import * as authHelper from './AuthHelpers'
 import {WithChildren} from '../../../../_metronic/helpers'
 import axios from 'axios'
 import { jwtDecode } from 'jwt-decode'
+import { Navigate } from 'react-router-dom'
 
 type AuthContextProps = {
   auth: AuthModel | undefined
@@ -52,12 +53,34 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     }
   }
 
-  const logout = async () => {
-    await axios.post('api/user/logout')
-    saveAuth(undefined)
-    setCurrentUser(undefined)
-  }
+// const logout = async () => {
+//   try {
+//     await axios.post('api/user/logout');
+//   } finally {
+//     saveAuth(undefined);
+//     setCurrentUser(undefined);
+//  const ssoUrl = process.env.REACT_APP_SSO_LIVE_SERVER_ADDRESS
 
+//     if (ssoUrl) {
+//        window.location.href = ssoUrl
+//     }
+    
+//   }
+// };
+const logout = async () => {
+  try {
+   const Response = await axios.post('api/user/logout', {}, {
+      withCredentials: true,
+    });
+     
+  } catch (error) {
+    console.error('Logout failed:', error);
+  } finally {
+    saveAuth(undefined);
+    setCurrentUser(undefined);
+    
+  }
+};
   const hasPermission = (permission: string) => {
      
     return currentUser?.permissions.some((p: string) => p === `${permission}`)

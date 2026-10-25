@@ -136,8 +136,8 @@ class K9LicenseController extends Controller
                 'k9_licenses.status',
                 'k9_licenses.created_at',
                 'k9_licenses.created_by_name as ownerName',
-                // 'provinces.name_dr as createdLocation',
-                // 'departments.name_da as createdDepartment',
+                'k9_licenses.created_location as createdLocation',
+                'k9_licenses.created_department as createdDepartment',
             )
             ->where('k9_licenses.id', $id)
             ->firstOrFail();
