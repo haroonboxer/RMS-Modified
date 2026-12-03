@@ -19,6 +19,8 @@ class AuthController extends Controller
     public function ssoLogin(Request $request)
     {
 
+
+
         $token = $request->input('token');
 
         if (!$token) {
@@ -47,7 +49,7 @@ class AuthController extends Controller
             $decoded = JWT::decode(
                 $token,
                 new Key(
-                    'Laravel-React-Project-Secrute-Key-2027',
+                    'tMUptNgj0lFMwPJHcPjY0sM+2s+YFoFSZbNN6a7jrcI=',
                     'HS256'
                 )
             );
@@ -86,8 +88,8 @@ class AuthController extends Controller
 
 
 
-            $redirectToReact = env('REDIRECT_TO_REACT');
-
+            // $redirectToReact = env('REDIRECT_TO_REACT');
+            $redirectToReact = 'http://127.0.0.1:444';
 
 
             return redirect($redirectToReact . "/auth/callback");
